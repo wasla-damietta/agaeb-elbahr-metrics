@@ -1,0 +1,94 @@
+{
+  "generated_at": "2026-12-13T18:43:11+02:00",
+  "accounts": {
+    "youtube": "@agaeb.elbahr",
+    "tiktok": "@agaeb.elbahr",
+    "instagram": "agaeb.elbahr",
+    "telegram": "@ajaeb_albahr",
+    "facebook": "Agaeb Elbahr"
+  },
+  "platforms": {
+    "youtube": {
+      "handle": "@agaeb.elbahr",
+      "followers": 44,
+      "posts": 53,
+      "views": 34607,
+      "likes": 6,
+      "comments": null,
+      "connected": true,
+      "source": "youtube channel page",
+      "note": "likes/comments: مجموع 4 فيديو من أحدث الفيديوهات"
+    },
+    "tiktok": {
+      "handle": "@agaeb.elbahr",
+      "followers": 21,
+      "posts": 42,
+      "views": null,
+      "likes": 92,
+      "comments": null,
+      "connected": true,
+      "source": "tiktok profile page",
+      "note": null
+    },
+    "instagram": {
+      "handle": "agaeb.elbahr",
+      "followers": 75,
+      "posts": 39,
+      "views": null,
+      "likes": null,
+      "comments": null,
+      "connected": false,
+      "source": "browser read (2026-12-13 18:40 EET)",
+      "note": "تعذر القراءة (إنستجرام محتاج قراءة من متصفح — GitHub Actions مش بيوصله) — الرقم آخر قيمة معروفة"
+    },
+    "telegram": {
+      "handle": "@ajaeb_albahr",
+      "followers": 2,
+      "posts": null,
+      "views": null,
+      "likes": null,
+      "comments": null,
+      "connected": true,
+      "source": "t.me public page",
+      "note": null
+    },
+    "facebook": {
+      "handle": "Agaeb Elbahr",
+      "followers": null,
+      "posts": null,
+      "views": null,
+      "likes": null,
+      "comments": null,
+      "connected": false,
+      "source": null,
+      "note": "تعذر القراءة (facebook needs a login or token; carried over from last run)"
+    }
+  },
+  "totals": {
+    "followers": 142,
+    "posts": 134,
+    "views": 34607,
+    "likes": 98,
+    "comments": null
+  },
+  "history": [
+    {
+      "date": "2026-12-13",
+      "at": "2026-12-13T18:43:11+02:00",
+      "totals": {
+        "followers": 142,
+        "posts": 134,
+        "views": 34607,
+        "likes": 98,
+        "comments": null
+      },
+      "followers": {
+        "youtube": 44,
+        "tiktok": 21,
+        "instagram": 75,
+        "telegram": 2,
+        "facebook": null
+      }
+    }
+  ]
+}
