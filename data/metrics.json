@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T19:11:12+02:00",
+  "generated_at": "2026-12-13T19:15:53+02:00",
   "accounts": {
     "youtube": "@agaeb.elbahr",
     "tiktok": "@agaeb.elbahr",
@@ -13,11 +13,14 @@
       "followers": 44,
       "posts": 53,
       "views": 34607,
-      "likes": 6,
+      "likes": null,
       "comments": null,
       "connected": true,
       "source": "youtube channel page",
-      "note": "likes/comments: مجموع 4 فيديو من أحدث الفيديوهات"
+      "note": "يوتيوب مابيديش إجمالي لايكات القناة ولا عدد التعليقات",
+      "updated_at": "2026-12-13T19:15:51+02:00",
+      "stale": false,
+      "stale_since": null
     },
     "tiktok": {
       "handle": "@agaeb.elbahr",
@@ -28,7 +31,10 @@
       "comments": null,
       "connected": true,
       "source": "tiktok profile page",
-      "note": null
+      "note": null,
+      "updated_at": "2026-12-13T19:15:52+02:00",
+      "stale": false,
+      "stale_since": null
     },
     "instagram": {
       "handle": "agaeb.elbahr",
@@ -39,7 +45,10 @@
       "comments": null,
       "connected": false,
       "source": "browser read (2026-12-13 18:40 EET)",
-      "note": "تعذر القراءة (إنستجرام محتاج قراءة من متصفح — GitHub Actions مش بيوصله) — الرقم آخر قيمة معروفة"
+      "note": "تعذر القراءة (إنستجرام محتاج قراءة من متصفح — GitHub Actions مش بيوصله) — الرقم آخر قيمة معروفة",
+      "updated_at": "2026-12-13T18:40:00+02:00",
+      "stale": true,
+      "stale_since": "2026-12-13T18:40:00+02:00"
     },
     "telegram": {
       "handle": "@ajaeb_albahr",
@@ -50,7 +59,10 @@
       "comments": null,
       "connected": true,
       "source": "t.me public page",
-      "note": null
+      "note": null,
+      "updated_at": "2026-12-13T19:15:53+02:00",
+      "stale": false,
+      "stale_since": null
     },
     "facebook": {
       "handle": "Agaeb Elbahr",
@@ -61,25 +73,30 @@
       "comments": null,
       "connected": false,
       "source": null,
-      "note": "تعذر القراءة (facebook needs a login or token; carried over from last run)"
+      "note": "تعذر القراءة (facebook needs a login or token; carried over from last run)",
+      "updated_at": null,
+      "stale": true,
+      "stale_since": null
     }
   },
   "totals": {
     "followers": 142,
     "posts": 135,
     "views": 34607,
-    "likes": 99,
-    "comments": null
+    "likes": 93,
+    "comments": null,
+    "likes_source": "tiktok",
+    "note": "الإعجابات = إعجابات تيك توك بس؛ يوتيوب مابيديش إجمالي لايكات القناة"
   },
   "history": [
     {
       "date": "2026-12-13",
-      "at": "2026-12-13T19:11:12+02:00",
+      "at": "2026-12-13T19:15:53+02:00",
       "totals": {
         "followers": 142,
         "posts": 135,
         "views": 34607,
-        "likes": 99,
+        "likes": 93,
         "comments": null
       },
       "followers": {
