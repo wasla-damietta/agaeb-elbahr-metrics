@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T21:18:24+02:00",
+  "generated_at": "2026-12-13T21:20:22+02:00",
   "accounts": {
     "youtube": "@agaeb.elbahr",
     "tiktok": "@agaeb.elbahr",
@@ -19,7 +19,7 @@
       "connected": true,
       "source": "youtube channel page",
       "note": "يوتيوب مابيديش إجمالي لايكات القناة ولا عدد التعليقات",
-      "updated_at": "2026-12-13T21:18:22+02:00",
+      "updated_at": "2026-12-13T21:20:20+02:00",
       "stale": false,
       "stale_since": null
     },
@@ -33,7 +33,7 @@
       "connected": true,
       "source": "tiktok profile page",
       "note": null,
-      "updated_at": "2026-12-13T21:18:23+02:00",
+      "updated_at": "2026-12-13T21:20:21+02:00",
       "stale": false,
       "stale_since": null
     },
@@ -61,7 +61,7 @@
       "connected": true,
       "source": "pinterest profile page",
       "note": "عدد البوردات: 1",
-      "updated_at": "2026-12-13T21:18:24+02:00",
+      "updated_at": "2026-12-13T21:20:21+02:00",
       "stale": false,
       "stale_since": null
     },
@@ -75,7 +75,7 @@
       "connected": true,
       "source": "t.me public page",
       "note": null,
-      "updated_at": "2026-12-13T21:18:24+02:00",
+      "updated_at": "2026-12-13T21:20:22+02:00",
       "stale": false,
       "stale_since": null
     },
@@ -106,7 +106,7 @@
   "history": [
     {
       "date": "2026-12-13",
-      "at": "2026-12-13T21:18:24+02:00",
+      "at": "2026-12-13T21:20:22+02:00",
       "totals": {
         "followers": 142,
         "posts": 149,
