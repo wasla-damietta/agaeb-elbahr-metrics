@@ -57,10 +57,15 @@ def num(text):
     return int(round(val))
 
 
+def now_iso():
+    tz = datetime.timezone(datetime.timedelta(hours=2))
+    return datetime.datetime.now(tz).isoformat(timespec="seconds")
+
+
 def blank(handle):
     return {"handle": handle, "followers": None, "posts": None, "views": None,
             "likes": None, "comments": None, "connected": False, "source": None,
-            "note": None}
+            "note": None, "updated_at": None, "stale": False, "stale_since": None}
 
 
 def collect_youtube(p):
@@ -75,29 +80,9 @@ def collect_youtube(p):
     p["views"] = num(views.group(1)) if views else None
     p["connected"] = p["followers"] is not None
     p["source"] = "youtube channel page"
-    # likes/comments: summed over the newest videos visible on /videos
-    try:
-        vhtml = fetch("https://www.youtube.com/@agaeb.elbahr/videos")
-        ids = list(dict.fromkeys(re.findall(r'"videoId":"([\w-]{11})"', vhtml)))[:8]
-        likes = comments = 0
-        read = 0
-        for vid in ids:
-            try:
-                w = fetch("https://www.youtube.com/watch?v=" + vid, tries=1)
-            except Exception:
-                continue
-            lk = re.search(r'like this video along with ([\d,]+) other', w)
-            cm = re.search(r'"commentCount":\{"simpleText":"([\d,\.KMB]+)"', w)
-            if lk:
-                likes += num(lk.group(1)); read += 1
-            if cm:
-                comments += num(cm.group(1))
-        if read:
-            p["likes"] = likes
-            p["comments"] = comments if comments else None
-            p["note"] = "likes/comments: مجموع %d فيديو من أحدث الفيديوهات" % read
-    except Exception:
-        pass
+    p["likes"] = None
+    p["comments"] = None
+    p["note"] = "يوتيوب مابيديش إجمالي لايكات القناة ولا عدد التعليقات"
     return p
 
 
@@ -162,12 +147,18 @@ def main():
     for key in ORDER:
         old = prev_plats.get(key) or {}
         p = blank(ACCOUNTS[key]["handle"])
-        for field in ("followers", "posts", "views", "likes", "comments"):
+        for field in ("followers", "posts", "views", "likes", "comments",
+                      "updated_at", "stale", "stale_since"):
             p[field] = old.get(field)
         try:
             COLLECTORS[key](p)
+            p["updated_at"] = now_iso()
+            p["stale"] = False
+            p["stale_since"] = None
         except Exception as e:  # noqa: BLE001
             p["connected"] = False
+            p["stale"] = True
+            p["stale_since"] = p.get("stale_since") or p.get("updated_at")
             p["source"] = old.get("source")
             msg = str(e)[:160]
             p["note"] = ("تعذر القراءة (%s) — الرقم آخر قيمة معروفة" % msg) if any(
@@ -175,15 +166,18 @@ def main():
                 "تعذر القراءة (%s)" % msg
         platforms[key] = p
 
-    totals = {}
+    num_totals = {}
     for field in ("followers", "posts", "views", "likes", "comments"):
         vals = [platforms[k][field] for k in ORDER if platforms[k][field] is not None]
-        totals[field] = sum(vals) if vals else None
+        num_totals[field] = sum(vals) if vals else None
+    totals = dict(num_totals)
+    totals["likes_source"] = "tiktok"
+    totals["note"] = "الإعجابات = إعجابات تيك توك بس؛ يوتيوب مابيديش إجمالي لايكات القناة"
 
     now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=2)))
     today = now.strftime("%Y-%m-%d")
     point = {"date": today, "at": now.isoformat(timespec="seconds"),
-             "totals": dict(totals),
+             "totals": dict(num_totals),
              "followers": {k: platforms[k]["followers"] for k in ORDER}}
     history = [h for h in history if h.get("date") != today] + [point]
     history.sort(key=lambda h: h["date"])
