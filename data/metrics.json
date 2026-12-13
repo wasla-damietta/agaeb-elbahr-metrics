@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T19:08:08+02:00",
+  "generated_at": "2026-12-13T19:11:12+02:00",
   "accounts": {
     "youtube": "@agaeb.elbahr",
     "tiktok": "@agaeb.elbahr",
@@ -22,7 +22,7 @@
     "tiktok": {
       "handle": "@agaeb.elbahr",
       "followers": 21,
-      "posts": 42,
+      "posts": 43,
       "views": null,
       "likes": 93,
       "comments": null,
@@ -66,7 +66,7 @@
   },
   "totals": {
     "followers": 142,
-    "posts": 134,
+    "posts": 135,
     "views": 34607,
     "likes": 99,
     "comments": null
@@ -74,10 +74,10 @@
   "history": [
     {
       "date": "2026-12-13",
-      "at": "2026-12-13T19:08:08+02:00",
+      "at": "2026-12-13T19:11:12+02:00",
       "totals": {
         "followers": 142,
-        "posts": 134,
+        "posts": 135,
         "views": 34607,
         "likes": 99,
         "comments": null
