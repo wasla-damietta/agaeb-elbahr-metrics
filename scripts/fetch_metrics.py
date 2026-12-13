@@ -5,7 +5,7 @@ Runs hourly on GitHub Actions. No API keys: every number comes from a public
 page. When a platform cannot be read, its previous value is carried over and
 marked with connected=false + a note, so the app never shows a fake zero.
 """
-import json, os, re, sys, datetime, urllib.request, urllib.error
+import json, os, re, sys, datetime, urllib.parse, urllib.request, urllib.error
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data", "metrics.json")
@@ -15,10 +15,12 @@ ACCOUNTS = {
     "tiktok":    {"handle": "@agaeb.elbahr", "url": "https://www.tiktok.com/@agaeb.elbahr"},
     "instagram": {"handle": "agaeb.elbahr",  "url": "https://www.instagram.com/agaeb.elbahr/embed/"},
     "pinterest": {"handle": "agaebelbahr",   "url": "https://www.pinterest.com/agaebelbahr/"},
+    "rumble":    {"handle": "agaebalbahr",   "url": "https://rumble.com/user/agaebalbahr"},
+    "patreon":   {"handle": "agaebalbahr",   "url": "https://www.patreon.com/cw/agaebalbahr"},
     "telegram":  {"handle": "@ajaeb_albahr", "url": "https://t.me/ajaeb_albahr"},
     "facebook":  {"handle": "Agaeb Elbahr",  "url": "https://www.facebook.com/profile.php?id=61596908047378"},
 }
-ORDER = ["youtube", "tiktok", "instagram", "pinterest", "telegram", "facebook"]
+ORDER = ["youtube", "tiktok", "instagram", "pinterest", "rumble", "patreon", "telegram", "facebook"]
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
 MOBILE_UA = ("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) "
@@ -37,6 +39,22 @@ def fetch(url, tries=2, ua=None):
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
                 return r.read().decode("utf-8", "replace")
+        except urllib.error.HTTPError as e:
+            loc = e.headers.get("Location") if e.headers else None
+            if e.code in (301, 302, 307, 308) and loc:
+                loc = urllib.parse.urljoin(url, loc)
+                req = urllib.request.Request(loc, headers={
+                    "User-Agent": ua or UA,
+                    "Accept": "text/html,application/xhtml+xml",
+                    "Accept-Language": "en-US,en;q=0.9",
+                })
+                try:
+                    with urllib.request.urlopen(req, timeout=30) as r:
+                        return r.read().decode("utf-8", "replace")
+                except Exception as e2:  # noqa: BLE001
+                    last = e2
+                    continue
+            last = e
         except Exception as e:  # noqa: BLE001
             last = e
     raise last
@@ -151,11 +169,77 @@ def collect_facebook(p):
     raise ValueError("facebook needs a login or token; carried over from last run")
 
 
+
+# --- Rumble and Patreon -------------------------------------------------------
+# Neither handle is wired into ACCOUNTS/ORDER yet: add the handle there to turn a
+# platform on. Both collectors keep the same shape as every other platform.
+
+RUMBLE_URL = "https://rumble.com/c/%s"
+PATREON_PROFILE = "https://www.patreon.com/%s"
+PATREON_API = ("https://www.patreon.com/api/campaigns/{cid}"
+               "?fields%5Bcampaign%5D=patron_count%2Cpaid_member_count%2Ccreation_count"
+               "%2Cshow_patron_count&json-api-version=1.0"
+               "&json-api-use-default-includes=false&json-api-use-default-fields=false")
+
+
+def collect_rumble(p):
+    """Rumble sits behind a Cloudflare JS challenge for every path, so a plain
+    HTTP client is normally refused (403 'Just a moment...'). The parse below is
+    what the rendered page shows, so it works whenever the fetch gets through."""
+    handle = p["handle"].lstrip("@")
+    html = ""
+    for path in ("c", "user"):
+        try:
+            html = fetch("https://rumble.com/%s/%s" % (path, handle))
+            break
+        except Exception:
+            continue
+    if not html:
+        raise ValueError("rumble رفض الطلب (Cloudflare)")
+    if "Just a moment" in html or "Performing security verification" in html:
+        raise ValueError("Rumble بيحجب الطلبات بسيرفر (Cloudflare) — محتاج متصفح")
+    m = re.search(r'([\d,\.]+\s*[KMB]?)\s*Followers?', html, re.I)
+    if not m:
+        raise ValueError("rumble page had no follower count")
+    p["followers"] = num(m.group(1))
+    v = re.search(r'"videos"\s*:\s*(\d+)', html) or re.search(r'([\d,]+)\s*[Vv]ideos', html)
+    if v:
+        p["posts"] = num(v.group(1))
+    p["connected"] = p["followers"] is not None
+    p["source"] = "rumble channel page"
+    return p
+
+
+def collect_patreon(p):
+    """Patreon's profile page carries the campaign id; the campaign API is public
+    and returns patron_count / creation_count without a token. Some creators hide
+    their member count (show_patron_count=false) - then followers stays null."""
+    handle = p["handle"].lstrip("@")
+    html = fetch(PATREON_PROFILE % handle)
+    ids = re.findall(r'/api/campaigns/(\d+)', html) or re.findall(r'"campaignId":"?(\d+)', html)
+    if not ids:
+        raise ValueError("patreon profile has no campaign id (wrong handle?)")
+    api = json.loads(fetch(PATREON_API.format(cid=ids[0])))
+    at = (api.get("data") or {}).get("attributes") or {}
+    p["posts"] = at.get("creation_count")
+    p["followers"] = at.get("patron_count")
+    p["connected"] = p["posts"] is not None or p["followers"] is not None
+    p["source"] = "patreon campaign api"
+    if not at.get("show_patron_count"):
+        p["followers"] = None
+        p["note"] = "صاحب الصفحة مخفي عدد الأعضاء — عدد البوستات بس متاح"
+    elif at.get("paid_member_count") is not None:
+        p["note"] = "أعضاء مدفوعين: %s" % at.get("paid_member_count")
+    return p
+
+
 COLLECTORS = {
     "youtube": collect_youtube,
     "tiktok": collect_tiktok,
     "instagram": collect_instagram,
     "pinterest": collect_pinterest,
+    "rumble": collect_rumble,
+    "patreon": collect_patreon,
     "telegram": collect_telegram,
     "facebook": collect_facebook,
 }
