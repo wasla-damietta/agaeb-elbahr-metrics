@@ -16,7 +16,8 @@ ACCOUNTS = {
     "instagram": {"handle": "agaeb.elbahr",  "url": "https://www.instagram.com/agaeb.elbahr/embed/"},
     "pinterest": {"handle": "agaebelbahr",   "url": "https://www.pinterest.com/agaebelbahr/"},
     "rumble":    {"handle": "agaebalbahr",   "url": "https://rumble.com/user/agaebalbahr"},
-    "patreon":   {"handle": "agaebalbahr",   "url": "https://www.patreon.com/cw/agaebalbahr"},
+    "patreon":   {"handle": "agaebalbahr",   "campaign_id": "17266662",
+                  "url": "https://www.patreon.com/cw/agaebalbahr"},
     "telegram":  {"handle": "@ajaeb_albahr", "url": "https://t.me/ajaeb_albahr"},
     "facebook":  {"handle": "Agaeb Elbahr",  "url": "https://www.facebook.com/profile.php?id=61596908047378"},
 }
@@ -215,11 +216,16 @@ def collect_patreon(p):
     and returns patron_count / creation_count without a token. Some creators hide
     their member count (show_patron_count=false) - then followers stays null."""
     handle = p["handle"].lstrip("@")
-    html = fetch(PATREON_PROFILE % handle)
-    ids = re.findall(r'/api/campaigns/(\d+)', html) or re.findall(r'"campaignId":"?(\d+)', html)
-    if not ids:
-        raise ValueError("patreon profile has no campaign id (wrong handle?)")
-    api = json.loads(fetch(PATREON_API.format(cid=ids[0])))
+    cid = ACCOUNTS["patreon"].get("campaign_id")
+    if not cid:
+        # fall back to scraping the profile page for the campaign id
+        html = fetch(PATREON_PROFILE % handle)
+        ids = (re.findall(r'/api/campaigns/(\d+)', html)
+               or re.findall(r'"campaignId":"?(\d+)', html))
+        if not ids:
+            raise ValueError("patreon profile has no campaign id (wrong handle?)")
+        cid = ids[0]
+    api = json.loads(fetch(PATREON_API.format(cid=cid)))
     at = (api.get("data") or {}).get("attributes") or {}
     p["posts"] = at.get("creation_count")
     p["followers"] = at.get("patron_count")
