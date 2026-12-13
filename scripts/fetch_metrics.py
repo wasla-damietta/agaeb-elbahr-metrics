@@ -14,10 +14,11 @@ ACCOUNTS = {
     "youtube":   {"handle": "@agaeb.elbahr", "url": "https://www.youtube.com/@agaeb.elbahr/about"},
     "tiktok":    {"handle": "@agaeb.elbahr", "url": "https://www.tiktok.com/@agaeb.elbahr"},
     "instagram": {"handle": "agaeb.elbahr",  "url": "https://www.instagram.com/agaeb.elbahr/embed/"},
+    "pinterest": {"handle": "agaebelbahr",   "url": "https://www.pinterest.com/agaebelbahr/"},
     "telegram":  {"handle": "@ajaeb_albahr", "url": "https://t.me/ajaeb_albahr"},
     "facebook":  {"handle": "Agaeb Elbahr",  "url": "https://www.facebook.com/profile.php?id=61596908047378"},
 }
-ORDER = ["youtube", "tiktok", "instagram", "telegram", "facebook"]
+ORDER = ["youtube", "tiktok", "instagram", "pinterest", "telegram", "facebook"]
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
 MOBILE_UA = ("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) "
@@ -108,6 +109,33 @@ def collect_instagram(p):
     raise ValueError("إنستجرام محتاج قراءة من متصفح — GitHub Actions مش بيوصله")
 
 
+def collect_pinterest(p):
+    """Pinterest server-renders the profile into __PWS_INITIAL_PROPS__, so no
+    browser is needed. follower_count/pin_count/board_count live on the
+    UserResource entry with field_set_key=unauth_profile."""
+    html = fetch(ACCOUNTS["pinterest"]["url"])
+    m = re.search(r'<script[^>]*id="__PWS_INITIAL_PROPS__"[^>]*>(.*?)</script>', html, re.S)
+    if not m:
+        raise ValueError("pinterest page had no __PWS_INITIAL_PROPS__")
+    data = json.loads(m.group(1))
+    user = None
+    for key, val in (data.get("initialReduxState", {}).get("resources", {})
+                     .get("UserResource", {}) or {}).items():
+        d = val.get("data") or {}
+        if d.get("username") == ACCOUNTS["pinterest"]["handle"].lstrip("@") and "follower_count" in d:
+            user = d
+            break
+    if not user:
+        raise ValueError("pinterest profile not found in page data")
+    p["followers"] = user.get("follower_count")
+    p["posts"] = user.get("pin_count")
+    p["connected"] = p["followers"] is not None
+    p["source"] = "pinterest profile page"
+    if user.get("board_count") is not None:
+        p["note"] = "عدد البوردات: %s" % user.get("board_count")
+    return p
+
+
 def collect_telegram(p):
     html = fetch(ACCOUNTS["telegram"]["url"])
     extra = re.search(r'tgme_page_extra">([^<]*)<', html)
@@ -127,6 +155,7 @@ COLLECTORS = {
     "youtube": collect_youtube,
     "tiktok": collect_tiktok,
     "instagram": collect_instagram,
+    "pinterest": collect_pinterest,
     "telegram": collect_telegram,
     "facebook": collect_facebook,
 }
