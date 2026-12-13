@@ -1,303 +1,199 @@
+#!/usr/bin/env python3
+"""Collect public social metrics for @agaeb.elbahr and write data/metrics.json.
 
-import customtkinter as ctk
-import tkinter as tk
-from tkinter import messagebox
+Runs hourly on GitHub Actions. No API keys: every number comes from a public
+page. When a platform cannot be read, its previous value is carried over and
+marked with connected=false + a note, so the app never shows a fake zero.
+"""
+import json, os, re, sys, datetime, urllib.request, urllib.error
 
-ctk.set_appearance_mode("dark")
-ctk.set_default_color_theme("blue")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.path.join(ROOT, "data", "metrics.json")
 
-BG = "#101426"
-CARD = "#1B2340"
-BLUE = "#3678F6"
-PURPLE = "#8056E8"
-WHITE = "#FFFFFF"
-MUTED = "#9BA8C7"
+ACCOUNTS = {
+    "youtube":   {"handle": "@agaeb.elbahr", "url": "https://www.youtube.com/@agaeb.elbahr/about"},
+    "tiktok":    {"handle": "@agaeb.elbahr", "url": "https://www.tiktok.com/@agaeb.elbahr"},
+    "instagram": {"handle": "agaeb.elbahr",  "url": "https://www.instagram.com/agaeb.elbahr/embed/"},
+    "telegram":  {"handle": "@ajaeb_albahr", "url": "https://t.me/ajaeb_albahr"},
+    "facebook":  {"handle": "Agaeb Elbahr",  "url": "https://www.facebook.com/profile.php?id=61596908047378"},
+}
+ORDER = ["youtube", "tiktok", "instagram", "telegram", "facebook"]
+UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+      "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
+MOBILE_UA = ("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) "
+             "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1")
+HISTORY_DAYS = 90
 
-platforms = [
-    "YouTube", "TikTok", "Instagram", "Facebook",
-    "Telegram", "X", "Twitch", "Snapchat",
-    "Pinterest", "LinkedIn", "Reddit", "Discord",
-    "WhatsApp Business", "Threads", "Spotify",
-    "SoundCloud", "Vimeo", "Dailymotion",
-    "Medium", "WordPress", "Blogger",
-    "Substack", "Kick", "Rumble"
-]
 
-class SocialCounter(ctk.CTk):
-    def __init__(self):
-        super().__init__()
+def fetch(url, tries=2, ua=None):
+    last = None
+    for _ in range(tries):
+        req = urllib.request.Request(url, headers={
+            "User-Agent": ua or UA,
+            "Accept": "text/html,application/xhtml+xml",
+            "Accept-Language": "en-US,en;q=0.9",
+        })
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return r.read().decode("utf-8", "replace")
+        except Exception as e:  # noqa: BLE001
+            last = e
+    raise last
 
-        self.title("عداد المنصات - Social Counter")
-        self.geometry("1100x720")
-        self.minsize(850, 600)
-        self.configure(fg_color=BG)
 
-        self.connected = {}
+def num(text):
+    """'34,523 views' / '1.2K subscribers' / '3.4M' -> int"""
+    if text is None:
+        return None
+    m = re.search(r"([\d][\d,\.]*)\s*([KMB])?", text, re.I)
+    if not m:
+        return None
+    raw, suf = m.group(1).replace(",", ""), (m.group(2) or "").upper()
+    try:
+        val = float(raw)
+    except ValueError:
+        return None
+    val *= {"": 1, "K": 1_000, "M": 1_000_000, "B": 1_000_000_000}[suf]
+    return int(round(val))
 
-        self.create_sidebar()
-        self.create_main()
 
-    def create_sidebar(self):
-        sidebar = ctk.CTkFrame(
-            self, width=220, corner_radius=0,
-            fg_color="#151B32"
-        )
-        sidebar.pack(side="left", fill="y")
-        sidebar.pack_propagate(False)
+def now_iso():
+    tz = datetime.timezone(datetime.timedelta(hours=2))
+    return datetime.datetime.now(tz).isoformat(timespec="seconds")
 
-        ctk.CTkLabel(
-            sidebar,
-            text="SOCIAL\nCOUNTER",
-            font=("Arial", 25, "bold"),
-            text_color=WHITE
-        ).pack(pady=(35, 40))
 
-        menu = [
-            ("🏠  الرئيسية", self.show_home),
-            ("🌐  المنصات", self.show_platforms),
-            ("📊  التقارير", self.show_reports),
-            ("⚙  الإعدادات", self.show_settings)
-        ]
+def blank(handle):
+    return {"handle": handle, "followers": None, "posts": None, "views": None,
+            "likes": None, "comments": None, "connected": False, "source": None,
+            "note": None, "updated_at": None, "stale": False, "stale_since": None}
 
-        for title, command in menu:
-            ctk.CTkButton(
-                sidebar,
-                text=title,
-                command=command,
-                height=48,
-                corner_radius=12,
-                fg_color="transparent",
-                hover_color=CARD,
-                anchor="w",
-                font=("Arial", 15)
-            ).pack(fill="x", padx=15, pady=5)
 
-        ctk.CTkLabel(
-            sidebar,
-            text="الإصدار 1.0",
-            text_color=MUTED
-        ).pack(side="bottom", pady=20)
+def collect_youtube(p):
+    html = fetch(ACCOUNTS["youtube"]["url"])
+    subs = re.search(r'"subscriberCountText":"([^"]+)"', html)
+    vids = re.search(r'"videoCountText":"([^"]+)"', html)
+    views = re.search(r'"viewCountText":"([^"]+)"', html)
+    if not (subs or views):
+        raise ValueError("channel page had no counters")
+    p["followers"] = num(subs.group(1)) if subs else None
+    p["posts"] = num(vids.group(1)) if vids else None
+    p["views"] = num(views.group(1)) if views else None
+    p["connected"] = p["followers"] is not None
+    p["source"] = "youtube channel page"
+    p["likes"] = None
+    p["comments"] = None
+    p["note"] = "يوتيوب مابيديش إجمالي لايكات القناة ولا عدد التعليقات"
+    return p
 
-    def create_main(self):
-        self.main = ctk.CTkFrame(
-            self, fg_color=BG, corner_radius=0
-        )
-        self.main.pack(side="right", fill="both", expand=True)
 
-        self.show_home()
+def collect_tiktok(p):
+    html = fetch(ACCOUNTS["tiktok"]["url"])
+    f = re.search(r'"followerCount":(\d+)', html)
+    v = re.search(r'"videoCount":(\d+)', html)
+    h = re.search(r'"heartCount":(\d+)', html)
+    if not f:
+        raise ValueError("tiktok page had no followerCount")
+    p["followers"] = int(f.group(1))
+    p["posts"] = int(v.group(1)) if v else None
+    p["likes"] = int(h.group(1)) if h else None
+    p["connected"] = True
+    p["source"] = "tiktok profile page"
+    return p
 
-    def clear_main(self):
-        for widget in self.main.winfo_children():
-            widget.destroy()
 
-    def header(self, title, subtitle):
-        ctk.CTkLabel(
-            self.main,
-            text=title,
-            font=("Arial", 27, "bold"),
-            text_color=WHITE
-        ).pack(anchor="e", padx=30, pady=(30, 5))
+def collect_instagram(p):
+    """Instagram blocks datacenter IPs: the profile redirects to /accounts/login/
+    and the public API answers 429, so a GitHub runner cannot read it. The value
+    is kept from the last trusted browser read and flagged connected=false."""
+    raise ValueError("إنستجرام محتاج قراءة من متصفح — GitHub Actions مش بيوصله")
 
-        ctk.CTkLabel(
-            self.main,
-            text=subtitle,
-            font=("Arial", 14),
-            text_color=MUTED
-        ).pack(anchor="e", padx=30, pady=(0, 25))
 
-    def metric_card(self, parent, title, value, color):
-        card = ctk.CTkFrame(
-            parent, fg_color=CARD, corner_radius=18
-        )
-        card.pack(side="right", expand=True, fill="both", padx=8)
+def collect_telegram(p):
+    html = fetch(ACCOUNTS["telegram"]["url"])
+    extra = re.search(r'tgme_page_extra">([^<]*)<', html)
+    if not extra:
+        raise ValueError("telegram page had no counter")
+    p["followers"] = num(extra.group(1))
+    p["connected"] = p["followers"] is not None
+    p["source"] = "t.me public page"
+    return p
 
-        ctk.CTkLabel(
-            card, text=title,
-            font=("Arial", 14),
-            text_color=MUTED
-        ).pack(pady=(22, 8))
 
-        ctk.CTkLabel(
-            card, text=value,
-            font=("Arial", 28, "bold"),
-            text_color=color
-        ).pack(pady=(0, 22))
+def collect_facebook(p):
+    raise ValueError("facebook needs a login or token; carried over from last run")
 
-    def show_home(self):
-        self.clear_main()
-        self.header(
-            "لوحة التحكم",
-            "تابع حساباتك ومنصات التواصل الاجتماعي"
-        )
 
-        cards = ctk.CTkFrame(self.main, fg_color="transparent")
-        cards.pack(fill="x", padx=22, pady=10)
+COLLECTORS = {
+    "youtube": collect_youtube,
+    "tiktok": collect_tiktok,
+    "instagram": collect_instagram,
+    "telegram": collect_telegram,
+    "facebook": collect_facebook,
+}
 
-        self.metric_card(
-            cards, "المنصات المتاحة",
-            str(len(platforms)), BLUE
-        )
-        self.metric_card(
-            cards, "الحسابات المرتبطة",
-            str(len(self.connected)), PURPLE
-        )
-        self.metric_card(
-            cards, "إجمالي المتابعين",
-            "—", "#25C99A"
-        )
 
-        section = ctk.CTkFrame(
-            self.main, fg_color=CARD, corner_radius=18
-        )
-        section.pack(fill="both", expand=True, padx=30, pady=25)
+def main():
+    prev = {"platforms": {}, "history": []}
+    if os.path.exists(DATA):
+        try:
+            with open(DATA, encoding="utf-8") as fh:
+                prev = json.load(fh)
+        except Exception:
+            pass
+    prev_plats = prev.get("platforms") or {}
+    history = prev.get("history") or []
 
-        ctk.CTkLabel(
-            section,
-            text="الحسابات المرتبطة",
-            font=("Arial", 19, "bold")
-        ).pack(anchor="e", padx=20, pady=20)
+    platforms = {}
+    for key in ORDER:
+        old = prev_plats.get(key) or {}
+        p = blank(ACCOUNTS[key]["handle"])
+        for field in ("followers", "posts", "views", "likes", "comments",
+                      "updated_at", "stale", "stale_since"):
+            p[field] = old.get(field)
+        try:
+            COLLECTORS[key](p)
+            p["updated_at"] = now_iso()
+            p["stale"] = False
+            p["stale_since"] = None
+        except Exception as e:  # noqa: BLE001
+            p["connected"] = False
+            p["stale"] = True
+            p["stale_since"] = p.get("stale_since") or p.get("updated_at")
+            p["source"] = old.get("source")
+            msg = str(e)[:160]
+            p["note"] = ("تعذر القراءة (%s) — الرقم آخر قيمة معروفة" % msg) if any(
+                p[f] is not None for f in ("followers", "posts", "views", "likes")) else \
+                "تعذر القراءة (%s)" % msg
+        platforms[key] = p
 
-        if not self.connected:
-            ctk.CTkLabel(
-                section,
-                text="لم تقم بربط أي حساب حتى الآن",
-                text_color=MUTED,
-                font=("Arial", 16)
-            ).pack(pady=45)
-        else:
-            for name in self.connected:
-                ctk.CTkLabel(
-                    section,
-                    text=f"●  {name}",
-                    font=("Arial", 16)
-                ).pack(anchor="e", padx=25, pady=8)
+    num_totals = {}
+    for field in ("followers", "posts", "views", "likes", "comments"):
+        vals = [platforms[k][field] for k in ORDER if platforms[k][field] is not None]
+        num_totals[field] = sum(vals) if vals else None
+    totals = dict(num_totals)
+    totals["likes_source"] = "tiktok"
+    totals["note"] = "الإعجابات = إعجابات تيك توك بس؛ يوتيوب مابيديش إجمالي لايكات القناة"
 
-    def show_platforms(self):
-        self.clear_main()
-        self.header(
-            "دليل المنصات",
-            "اختر المنصة لإضافتها إلى قائمة حساباتك"
-        )
+    now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=2)))
+    today = now.strftime("%Y-%m-%d")
+    point = {"date": today, "at": now.isoformat(timespec="seconds"),
+             "totals": dict(num_totals),
+             "followers": {k: platforms[k]["followers"] for k in ORDER}}
+    history = [h for h in history if h.get("date") != today] + [point]
+    history.sort(key=lambda h: h["date"])
+    history = history[-HISTORY_DAYS:]
 
-        search = ctk.CTkEntry(
-            self.main,
-            placeholder_text="ابحث عن منصة...",
-            height=42,
-            justify="right"
-        )
-        search.pack(fill="x", padx=30, pady=10)
-
-        scroll = ctk.CTkScrollableFrame(
-            self.main, fg_color="transparent"
-        )
-        scroll.pack(fill="both", expand=True, padx=20, pady=10)
-
-        def render(query=""):
-            for widget in scroll.winfo_children():
-                widget.destroy()
-
-            for name in platforms:
-                if query.lower() not in name.lower():
-                    continue
-
-                row = ctk.CTkFrame(
-                    scroll, fg_color=CARD, corner_radius=12
-                )
-                row.pack(fill="x", pady=5, padx=5)
-
-                ctk.CTkLabel(
-                    row, text=name,
-                    font=("Arial", 16, "bold")
-                ).pack(side="right", padx=20, pady=15)
-
-                if name in self.connected:
-                    button_text = "مضاف ✓"
-                    button_color = "#287A62"
-                else:
-                    button_text = "إضافة"
-                    button_color = BLUE
-
-                ctk.CTkButton(
-                    row,
-                    text=button_text,
-                    width=110,
-                    fg_color=button_color,
-                    command=lambda n=name: self.add_platform(n)
-                ).pack(side="left", padx=15, pady=10)
-
-        search.configure(
-            command=lambda: render(search.get())
-        )
-        search.bind("<KeyRelease>", lambda event: render(search.get()))
-
-        render()
-
-    def add_platform(self, name):
-        if name in self.connected:
-            del self.connected[name]
-        else:
-            self.connected[name] = True
-
-        self.show_platforms()
-
-    def show_reports(self):
-        self.clear_main()
-        self.header(
-            "التقارير والإحصائيات",
-            "ملخص أداء حساباتك على المنصات"
-        )
-
-        card = ctk.CTkFrame(
-            self.main, fg_color=CARD, corner_radius=18
-        )
-        card.pack(fill="both", expand=True, padx=30, pady=20)
-
-        ctk.CTkLabel(
-            card,
-            text="لا توجد بيانات إحصائية حتى الآن",
-            font=("Arial", 20, "bold")
-        ).pack(pady=70)
-
-        ctk.CTkLabel(
-            card,
-            text="ستظهر الإحصائيات بعد إعداد الربط الرسمي مع المنصات.",
-            text_color=MUTED
-        ).pack()
-
-    def show_settings(self):
-        self.clear_main()
-        self.header(
-            "الإعدادات",
-            "إدارة التطبيق والتحديثات"
-        )
-
-        card = ctk.CTkFrame(
-            self.main, fg_color=CARD, corner_radius=18
-        )
-        card.pack(fill="x", padx=30, pady=20)
-
-        ctk.CTkLabel(
-            card,
-            text="إعدادات التحديث",
-            font=("Arial", 19, "bold")
-        ).pack(anchor="e", padx=20, pady=20)
-
-        self.auto_update = ctk.BooleanVar(value=True)
-
-        ctk.CTkCheckBox(
-            card,
-            text="تفعيل التحديث التلقائي (واجهة تجريبية)",
-            variable=self.auto_update,
-            font=("Arial", 14)
-        ).pack(anchor="e", padx=20, pady=15)
-
-        ctk.CTkLabel(
-            card,
-            text="التحديث الحقيقي يتطلب ربط API رسمي وخادم آمن.",
-            text_color=MUTED
-        ).pack(anchor="e", padx=20, pady=20)
+    out = {"generated_at": now.isoformat(timespec="seconds"),
+           "accounts": {k: ACCOUNTS[k]["handle"] for k in ORDER},
+           "platforms": platforms, "totals": totals, "history": history}
+    os.makedirs(os.path.dirname(DATA), exist_ok=True)
+    with open(DATA, "w", encoding="utf-8") as fh:
+        json.dump(out, fh, ensure_ascii=False, indent=2)
+        fh.write("\n")
+    print(json.dumps({"generated_at": out["generated_at"], "totals": totals,
+                      "connected": {k: platforms[k]["connected"] for k in ORDER}},
+                     ensure_ascii=False))
 
 
 if __name__ == "__main__":
-    app = SocialCounter()
-    app.mainloop()
+    main()
