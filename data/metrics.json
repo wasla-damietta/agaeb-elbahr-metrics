@@ -1,10 +1,12 @@
 {
-  "generated_at": "2026-12-13T21:20:22+02:00",
+  "generated_at": "2026-12-13T21:26:48+02:00",
   "accounts": {
     "youtube": "@agaeb.elbahr",
     "tiktok": "@agaeb.elbahr",
     "instagram": "agaeb.elbahr",
     "pinterest": "agaebelbahr",
+    "rumble": "agaebalbahr",
+    "patreon": "agaebalbahr",
     "telegram": "@ajaeb_albahr",
     "facebook": "Agaeb Elbahr"
   },
@@ -19,7 +21,7 @@
       "connected": true,
       "source": "youtube channel page",
       "note": "يوتيوب مابيديش إجمالي لايكات القناة ولا عدد التعليقات",
-      "updated_at": "2026-12-13T21:20:20+02:00",
+      "updated_at": "2026-12-13T21:26:45+02:00",
       "stale": false,
       "stale_since": null
     },
@@ -33,7 +35,7 @@
       "connected": true,
       "source": "tiktok profile page",
       "note": null,
-      "updated_at": "2026-12-13T21:20:21+02:00",
+      "updated_at": "2026-12-13T21:26:47+02:00",
       "stale": false,
       "stale_since": null
     },
@@ -61,7 +63,35 @@
       "connected": true,
       "source": "pinterest profile page",
       "note": "عدد البوردات: 1",
-      "updated_at": "2026-12-13T21:20:21+02:00",
+      "updated_at": "2026-12-13T21:26:47+02:00",
+      "stale": false,
+      "stale_since": null
+    },
+    "rumble": {
+      "handle": "agaebalbahr",
+      "followers": null,
+      "posts": null,
+      "views": null,
+      "likes": null,
+      "comments": null,
+      "connected": false,
+      "source": null,
+      "note": "تعذر القراءة (rumble رفض الطلب (Cloudflare))",
+      "updated_at": null,
+      "stale": true,
+      "stale_since": null
+    },
+    "patreon": {
+      "handle": "agaebalbahr",
+      "followers": 0,
+      "posts": 30,
+      "views": null,
+      "likes": null,
+      "comments": null,
+      "connected": true,
+      "source": "patreon campaign api",
+      "note": "أعضاء مدفوعين: 0",
+      "updated_at": "2026-12-13T21:26:48+02:00",
       "stale": false,
       "stale_since": null
     },
@@ -75,7 +105,7 @@
       "connected": true,
       "source": "t.me public page",
       "note": null,
-      "updated_at": "2026-12-13T21:20:22+02:00",
+      "updated_at": "2026-12-13T21:26:48+02:00",
       "stale": false,
       "stale_since": null
     },
@@ -96,7 +126,7 @@
   },
   "totals": {
     "followers": 142,
-    "posts": 149,
+    "posts": 179,
     "views": 34607,
     "likes": 93,
     "comments": null,
@@ -106,10 +136,10 @@
   "history": [
     {
       "date": "2026-12-13",
-      "at": "2026-12-13T21:20:22+02:00",
+      "at": "2026-12-13T21:26:48+02:00",
       "totals": {
         "followers": 142,
-        "posts": 149,
+        "posts": 179,
         "views": 34607,
         "likes": 93,
         "comments": null
@@ -119,6 +149,8 @@
         "tiktok": 21,
         "instagram": 75,
         "pinterest": 0,
+        "rumble": null,
+        "patreon": 0,
         "telegram": 2,
         "facebook": null
       }
