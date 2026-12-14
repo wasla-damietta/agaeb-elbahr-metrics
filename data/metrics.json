@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T10:19:23+02:00",
+  "generated_at": "2026-12-14T11:00:22+02:00",
   "accounts": {
     "youtube": "@agaeb.elbahr",
     "tiktok": "@agaeb.elbahr",
@@ -21,7 +21,7 @@
       "connected": true,
       "source": "youtube channel page",
       "note": "يوتيوب مابيديش إجمالي لايكات القناة ولا عدد التعليقات",
-      "updated_at": "2026-12-14T10:19:20+02:00",
+      "updated_at": "2026-12-14T11:00:20+02:00",
       "stale": false,
       "stale_since": null
     },
@@ -30,28 +30,28 @@
       "followers": 24,
       "posts": 44,
       "views": null,
-      "likes": 97,
+      "likes": 99,
       "comments": null,
       "connected": true,
       "source": "tiktok profile page",
       "note": null,
-      "updated_at": "2026-12-14T10:19:21+02:00",
+      "updated_at": "2026-12-14T11:00:21+02:00",
       "stale": false,
       "stale_since": null
     },
     "instagram": {
       "handle": "agaeb.elbahr",
-      "followers": 75,
-      "posts": 39,
+      "followers": 88,
+      "posts": 41,
       "views": null,
       "likes": null,
       "comments": null,
       "connected": false,
-      "source": "browser read (2026-12-13 18:40 EET)",
-      "note": "تعذر القراءة (إنستجرام محتاج قراءة من متصفح — GitHub Actions مش بيوصله) — الرقم آخر قيمة معروفة",
-      "updated_at": "2026-12-13T18:40:00+02:00",
+      "source": "browser read (dashboard agent, 2026-12-14 10:19 EET)",
+      "note": "إنستجرام مش بيتقري من GitHub Actions — الرقم آخر قراءة موثوقة من المتصفح",
+      "updated_at": "2026-12-14T10:19:00+02:00",
       "stale": true,
-      "stale_since": "2026-12-13T18:40:00+02:00"
+      "stale_since": "2026-12-14T10:19:00+02:00"
     },
     "pinterest": {
       "handle": "agaebelbahr",
@@ -63,7 +63,7 @@
       "connected": true,
       "source": "pinterest profile page",
       "note": "عدد البوردات: 1",
-      "updated_at": "2026-12-14T10:19:22+02:00",
+      "updated_at": "2026-12-14T11:00:22+02:00",
       "stale": false,
       "stale_since": null
     },
@@ -91,7 +91,7 @@
       "connected": true,
       "source": "patreon campaign api",
       "note": "أعضاء مدفوعين: 0",
-      "updated_at": "2026-12-14T10:19:22+02:00",
+      "updated_at": "2026-12-14T11:00:22+02:00",
       "stale": false,
       "stale_since": null
     },
@@ -105,7 +105,7 @@
       "connected": true,
       "source": "t.me public page",
       "note": null,
-      "updated_at": "2026-12-14T10:19:23+02:00",
+      "updated_at": "2026-12-14T11:00:22+02:00",
       "stale": false,
       "stale_since": null
     },
@@ -125,10 +125,10 @@
     }
   },
   "totals": {
-    "followers": 146,
-    "posts": 180,
+    "followers": 159,
+    "posts": 182,
     "views": 34687,
-    "likes": 97,
+    "likes": 99,
     "comments": null,
     "likes_source": "tiktok",
     "note": "الإعجابات = إعجابات تيك توك بس؛ يوتيوب مابيديش إجمالي لايكات القناة"
@@ -136,18 +136,18 @@
   "history": [
     {
       "date": "2026-12-13",
-      "at": "2026-12-13T22:57:05+02:00",
+      "at": "2026-12-13T21:29:18+02:00",
       "totals": {
-        "followers": 143,
-        "posts": 179,
-        "views": 34607,
-        "likes": 93,
+        "followers": 159,
+        "posts": 182,
+        "views": 34687,
+        "likes": 99,
         "comments": null
       },
       "followers": {
         "youtube": 44,
-        "tiktok": 21,
-        "instagram": 75,
+        "tiktok": 24,
+        "instagram": 88,
         "pinterest": 0,
         "rumble": 1,
         "patreon": 0,
@@ -157,18 +157,18 @@
     },
     {
       "date": "2026-12-14",
-      "at": "2026-12-14T10:19:23+02:00",
+      "at": "2026-12-14T11:00:22+02:00",
       "totals": {
-        "followers": 146,
-        "posts": 180,
+        "followers": 159,
+        "posts": 182,
         "views": 34687,
-        "likes": 97,
+        "likes": 99,
         "comments": null
       },
       "followers": {
         "youtube": 44,
         "tiktok": 24,
-        "instagram": 75,
+        "instagram": 88,
         "pinterest": 0,
         "rumble": 1,
         "patreon": 0,
