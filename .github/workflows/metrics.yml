@@ -53,13 +53,17 @@ env:
 jobs:
   collect:
     # Only "metrics" issues from the owner or a collaborator feed numbers in;
-    # anything else is left untouched.
+    # anything else is left untouched. The title must start with "metrics",
+    # or the body must name one of the push keys.
     if: >-
       github.event_name != 'issues' ||
-      (contains(toLower(github.event.issue.title || ''), 'metrics') &&
-       (contains(github.event.issue.author_association, 'OWNER') ||
-        contains(github.event.issue.author_association, 'MEMBER') ||
-        contains(github.event.issue.author_association, 'COLLABORATOR')))
+      ((startsWith(github.event.issue.title, 'metrics') ||
+        contains(github.event.issue.body, 'instagram_followers') ||
+        contains(github.event.issue.body, 'facebook_followers') ||
+        contains(github.event.issue.body, 'rumble_followers')) &&
+       (github.event.issue.author_association == 'OWNER' ||
+        github.event.issue.author_association == 'MEMBER' ||
+        github.event.issue.author_association == 'COLLABORATOR'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
