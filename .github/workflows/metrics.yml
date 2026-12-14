@@ -24,9 +24,18 @@ on:
       rumble_posts:
         description: "Rumble videos (from a browser read)"
         required: false
+  # A browser-reading job can push numbers by opening an issue whose title
+  # contains "metrics" and whose body holds a JSON block, e.g.
+  #   {"instagram_followers": 90, "instagram_posts": 41,
+  #    "facebook_followers": null, "facebook_posts": null,
+  #    "rumble_followers": 1, "rumble_posts": null}
+  # null or a missing key leaves that number as it is.
+  issues:
+    types: [opened]
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: metrics
@@ -39,9 +48,18 @@ env:
   FB_POSTS: ${{ inputs.facebook_posts }}
   RUMBLE_FOLLOWERS: ${{ inputs.rumble_followers }}
   RUMBLE_POSTS: ${{ inputs.rumble_posts }}
+  PUSH_JSON: ${{ github.event_name == 'issues' && github.event.issue.body || '' }}
 
 jobs:
   collect:
+    # Only "metrics" issues from the owner or a collaborator feed numbers in;
+    # anything else is left untouched.
+    if: >-
+      github.event_name != 'issues' ||
+      (contains(toLower(github.event.issue.title || ''), 'metrics') &&
+       (contains(github.event.issue.author_association, 'OWNER') ||
+        contains(github.event.issue.author_association, 'MEMBER') ||
+        contains(github.event.issue.author_association, 'COLLABORATOR')))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -51,9 +69,23 @@ jobs:
           python-version: "3.12"
 
       - name: Collect numbers
-        run: python scripts/fetch_metrics.py
+        id: collect
+        env:
+          PUSH_RESULT_FILE: ${{ runner.temp }}/push_result.txt
+        run: |
+          set +e
+          python scripts/fetch_metrics.py
+          code=$?
+          set -e
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" = "2" ]; then
+            echo "push payload rejected - metrics.json left untouched"
+          elif [ "$code" != "0" ]; then
+            exit "$code"
+          fi
 
       - name: Commit data/metrics.json
+        if: steps.collect.outputs.code == '0'
         run: |
           git config user.name "metrics-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -64,3 +96,19 @@ jobs:
             git commit -m "metrics: $(date -u +%FT%TZ)"
             git push
           fi
+
+      - name: Answer the push issue
+        if: github.event_name == 'issues'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+          CODE: ${{ steps.collect.outputs.code }}
+        run: |
+          f="$RUNNER_TEMP/push_result.txt"
+          if [ "$CODE" = "0" ]; then
+            if [ -s "$f" ]; then body="$(cat "$f")"; else body="تم التشغيل من غير أي أرقام جديدة."; fi
+          else
+            if [ -s "$f" ]; then body="$(cat "$f")"; else body="فشل التشغيل، راجع سجل الـworkflow."; fi
+          fi
+          gh issue comment "$ISSUE" --body "$body"
+          gh issue close "$ISSUE"
