@@ -28,6 +28,15 @@ MOBILE_UA = ("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) "
              "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1")
 HISTORY_DAYS = 90
 
+# A browser can read the platforms that refuse datacenter clients. Its hourly job
+# can pass those numbers into this workflow (workflow_dispatch inputs -> env),
+# and they win over a failed scrape.
+BROWSER_PUSH = {
+    "instagram": ("IG_FOLLOWERS", "IG_POSTS"),
+    "facebook":  ("FB_FOLLOWERS", "FB_POSTS"),
+    "rumble":    ("RUMBLE_FOLLOWERS", "RUMBLE_POSTS"),
+}
+
 
 def fetch(url, tries=2, ua=None, extra=None):
     last = None
@@ -319,6 +328,21 @@ def main():
             p["note"] = ("تعذر القراءة (%s) — الرقم آخر قيمة معروفة" % msg) if any(
                 p[f] is not None for f in ("followers", "posts", "views", "likes")) else \
                 "تعذر القراءة (%s)" % msg
+        if key in BROWSER_PUSH:
+            f_env, p_env = BROWSER_PUSH[key]
+            f_val = os.environ.get(f_env, "").strip()
+            p_val = os.environ.get(p_env, "").strip()
+            if f_val or p_val:
+                if f_val:
+                    p["followers"] = int(f_val)
+                if p_val:
+                    p["posts"] = int(p_val)
+                p["connected"] = True
+                p["stale"] = False
+                p["stale_since"] = None
+                p["updated_at"] = now_iso()
+                p["source"] = "browser push"
+                p["note"] = "الرقم جاي من قراءة المتصفح في نفس التشغيلة"
         platforms[key] = p
 
     num_totals = {}
