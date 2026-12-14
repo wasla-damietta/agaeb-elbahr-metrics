@@ -5,6 +5,25 @@ on:
     # every hour, a few minutes past the hour (UTC)
     - cron: "7 * * * *"
   workflow_dispatch:
+    inputs:
+      instagram_followers:
+        description: "Instagram followers (from a browser read)"
+        required: false
+      instagram_posts:
+        description: "Instagram posts (from a browser read)"
+        required: false
+      facebook_followers:
+        description: "Facebook followers (from a browser read)"
+        required: false
+      facebook_posts:
+        description: "Facebook posts (from a browser read)"
+        required: false
+      rumble_followers:
+        description: "Rumble followers (from a browser read)"
+        required: false
+      rumble_posts:
+        description: "Rumble videos (from a browser read)"
+        required: false
 
 permissions:
   contents: write
@@ -12,6 +31,14 @@ permissions:
 concurrency:
   group: metrics
   cancel-in-progress: false
+
+env:
+  IG_FOLLOWERS: ${{ inputs.instagram_followers }}
+  IG_POSTS: ${{ inputs.instagram_posts }}
+  FB_FOLLOWERS: ${{ inputs.facebook_followers }}
+  FB_POSTS: ${{ inputs.facebook_posts }}
+  RUMBLE_FOLLOWERS: ${{ inputs.rumble_followers }}
+  RUMBLE_POSTS: ${{ inputs.rumble_posts }}
 
 jobs:
   collect:
