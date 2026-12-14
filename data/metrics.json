@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T21:15:46+02:00",
+  "generated_at": "2026-12-14T21:29:50+02:00",
   "accounts": {
     "youtube": "@agaeb.elbahr",
     "tiktok": "@agaeb.elbahr",
@@ -21,7 +21,7 @@
       "connected": true,
       "source": "youtube channel page",
       "note": "يوتيوب مابيديش إجمالي لايكات القناة ولا عدد التعليقات",
-      "updated_at": "2026-12-14T21:15:42+02:00",
+      "updated_at": "2026-12-14T21:29:48+02:00",
       "stale": false,
       "stale_since": null
     },
@@ -30,12 +30,12 @@
       "followers": 32,
       "posts": 46,
       "views": null,
-      "likes": 112,
+      "likes": 114,
       "comments": null,
       "connected": true,
       "source": "tiktok profile page",
       "note": null,
-      "updated_at": "2026-12-14T21:15:44+02:00",
+      "updated_at": "2026-12-14T21:29:49+02:00",
       "stale": false,
       "stale_since": null
     },
@@ -46,12 +46,12 @@
       "views": null,
       "likes": null,
       "comments": null,
-      "connected": true,
+      "connected": false,
       "source": "browser push (issue)",
-      "note": "الرقم جاي من قراءة المتصفح عن طريق issue",
+      "note": "تعذر القراءة (إنستجرام بيرفض السيرفرات (لوجين/429) — محتاج قراءة من متصفح) — الرقم آخر قيمة معروفة",
       "updated_at": "2026-12-14T21:15:46+02:00",
-      "stale": false,
-      "stale_since": null
+      "stale": true,
+      "stale_since": "2026-12-14T21:15:46+02:00"
     },
     "pinterest": {
       "handle": "agaebelbahr",
@@ -63,7 +63,7 @@
       "connected": true,
       "source": "pinterest profile page",
       "note": "عدد البوردات: 1",
-      "updated_at": "2026-12-14T21:15:45+02:00",
+      "updated_at": "2026-12-14T21:29:50+02:00",
       "stale": false,
       "stale_since": null
     },
@@ -91,7 +91,7 @@
       "connected": true,
       "source": "patreon campaign api",
       "note": "أعضاء مدفوعين: 0",
-      "updated_at": "2026-12-14T21:15:46+02:00",
+      "updated_at": "2026-12-14T21:29:50+02:00",
       "stale": false,
       "stale_since": null
     },
@@ -105,7 +105,7 @@
       "connected": true,
       "source": "t.me public page",
       "note": null,
-      "updated_at": "2026-12-14T21:15:46+02:00",
+      "updated_at": "2026-12-14T21:29:50+02:00",
       "stale": false,
       "stale_since": null
     },
@@ -128,7 +128,7 @@
     "followers": 180,
     "posts": 187,
     "views": 34733,
-    "likes": 112,
+    "likes": 114,
     "comments": null,
     "likes_source": "tiktok",
     "note": "الإعجابات = إعجابات تيك توك بس؛ يوتيوب مابيديش إجمالي لايكات القناة"
@@ -157,12 +157,12 @@
     },
     {
       "date": "2026-12-14",
-      "at": "2026-12-14T21:15:46+02:00",
+      "at": "2026-12-14T21:29:50+02:00",
       "totals": {
         "followers": 180,
         "posts": 187,
         "views": 34733,
-        "likes": 112,
+        "likes": 114,
         "comments": null
       },
       "followers": {
