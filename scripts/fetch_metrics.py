@@ -29,14 +29,17 @@ MOBILE_UA = ("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) "
 HISTORY_DAYS = 90
 
 
-def fetch(url, tries=2, ua=None):
+def fetch(url, tries=2, ua=None, extra=None):
     last = None
     for _ in range(tries):
-        req = urllib.request.Request(url, headers={
+        hdrs = {
             "User-Agent": ua or UA,
             "Accept": "text/html,application/xhtml+xml",
             "Accept-Language": "en-US,en;q=0.9",
-        })
+        }
+        if extra:
+            hdrs.update(extra)
+        req = urllib.request.Request(url, headers=hdrs)
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
                 return r.read().decode("utf-8", "replace")
@@ -122,10 +125,43 @@ def collect_tiktok(p):
 
 
 def collect_instagram(p):
-    """Instagram blocks datacenter IPs: the profile redirects to /accounts/login/
-    and the public API answers 429, so a GitHub runner cannot read it. The value
-    is kept from the last trusted browser read and flagged connected=false."""
-    raise ValueError("إنستجرام محتاج قراءة من متصفح — GitHub Actions مش بيوصله")
+    """Instagram refuses datacenter clients on the profile page (login wall), so
+    try the public web_profile_info JSON first, then the page's og:description."""
+    handle = ACCOUNTS["instagram"]["handle"].lstrip("@")
+    try:
+        raw = fetch("https://www.instagram.com/api/v1/users/web_profile_info/?username=%s" % handle,
+                    extra={"x-ig-app-id": "936619743392459", "Accept": "*/*",
+                           "Referer": "https://www.instagram.com/%s/" % handle})
+        u = json.loads(raw)["data"]["user"]
+        p["followers"] = u["edge_followed_by"]["count"]
+        p["posts"] = u["edge_owner_to_timeline_media"]["count"]
+        p["connected"] = True
+        p["source"] = "instagram web_profile_info"
+        return p
+    except Exception:
+        pass
+    try:
+        html = fetch("https://www.instagram.com/%s/" % handle)
+        f = re.search(r'"edge_followed_by":\{"count":(\d+)', html)
+        c = re.search(r'"edge_owner_to_timeline_media":\{"count":(\d+)', html)
+        if f:
+            p["followers"] = int(f.group(1))
+            p["posts"] = int(c.group(1)) if c else None
+            p["connected"] = True
+            p["source"] = "instagram profile page"
+            return p
+        og = re.search(r'<meta property="og:description" content="([^"]*)"', html)
+        if og:
+            m = re.search(r'([\d,\.]+[KMB]?)\s*Followers?,\s*([\d,\.]+[KMB]?)\s*Posts?', og.group(1), re.I)
+            if m:
+                p["followers"] = num(m.group(1))
+                p["posts"] = num(m.group(2))
+                p["connected"] = True
+                p["source"] = "instagram og:description"
+                return p
+    except Exception:
+        pass
+    raise ValueError("إنستجرام بيرفض السيرفرات (لوجين/429) — محتاج قراءة من متصفح")
 
 
 def collect_pinterest(p):
