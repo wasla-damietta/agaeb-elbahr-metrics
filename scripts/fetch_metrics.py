@@ -37,6 +37,21 @@ BROWSER_PUSH = {
     "rumble":    ("RUMBLE_FOLLOWERS", "RUMBLE_POSTS"),
 }
 
+# Same numbers can arrive as an issue body (a JSON block). The workflow puts the
+# issue text in PUSH_JSON; these are the only keys it accepts.
+PUSH_JSON_KEYS = {
+    "instagram_followers": ("instagram", "followers"),
+    "instagram_posts":     ("instagram", "posts"),
+    "facebook_followers":  ("facebook", "followers"),
+    "facebook_posts":      ("facebook", "posts"),
+    "rumble_followers":    ("rumble", "followers"),
+    "rumble_posts":        ("rumble", "posts"),
+}
+PUSH_RESULT = os.environ.get("PUSH_RESULT_FILE") or "/tmp/push_result.txt"
+PUSH_EXAMPLE = ('{"instagram_followers": 90, "instagram_posts": 41, '
+                '"facebook_followers": null, "facebook_posts": null, '
+                '"rumble_followers": 1, "rumble_posts": null}')
+
 
 def fetch(url, tries=2, ua=None, extra=None):
     last = None
@@ -92,6 +107,62 @@ def num(text):
 def now_iso():
     tz = datetime.timezone(datetime.timedelta(hours=2))
     return datetime.datetime.now(tz).isoformat(timespec="seconds")
+
+
+def extract_push_json(text):
+    """Pull the first JSON object out of an issue body (fenced block or bare)."""
+    if not text:
+        return None
+    candidates = re.findall(r"```(?:json)?\s*(\{.*?\})\s*```", text, re.S)
+    candidates.append(None)
+    for raw in candidates:
+        if raw is None:
+            start, end = text.find("{"), text.rfind("}")
+            if start == -1 or end <= start:
+                continue
+            raw = text[start:end + 1]
+        try:
+            obj = json.loads(raw)
+        except Exception:  # noqa: BLE001
+            continue
+        if isinstance(obj, dict):
+            return obj
+    return None
+
+
+def apply_push_json(platforms, payload):
+    """Apply an issue payload. Returns (lines written, error or None)."""
+    unknown = sorted(k for k in payload if k not in PUSH_JSON_KEYS)
+    if unknown:
+        return [], "مفاتيح غير معروفة: " + ", ".join(unknown)
+    applied = {}
+    for key, value in payload.items():
+        if value is None:
+            continue
+        if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+            return [], "قيمة غير صالحة لـ %s: %r (لازم رقم صحيح موجب أو null)" % (key, value)
+        plat, field = PUSH_JSON_KEYS[key]
+        applied.setdefault(plat, {})[field] = value
+    if not applied:
+        return [], "مفيش أي رقم في البلوك (كله null أو فاضي)"
+    stamp = now_iso()
+    lines = []
+    for plat in ORDER:
+        fields = applied.get(plat)
+        if not fields:
+            continue
+        p = platforms[plat]
+        for field, value in fields.items():
+            p[field] = value
+        p["connected"] = True
+        p["stale"] = False
+        p["stale_since"] = None
+        p["updated_at"] = stamp
+        p["source"] = "browser push (issue)"
+        p["note"] = "الرقم جاي من قراءة المتصفح عن طريق issue"
+        lines.append("%s: %s" % (plat, ", ".join(
+            "%s=%s" % (f, fields[f]) for f in sorted(fields))))
+    return lines, None
 
 
 def blank(handle):
@@ -345,6 +416,24 @@ def main():
                 p["note"] = "الرقم جاي من قراءة المتصفح في نفس التشغيلة"
         platforms[key] = p
 
+    push_lines, push_error = [], None
+    raw_push = os.environ.get("PUSH_JSON", "").strip()
+    if raw_push:
+        payload = extract_push_json(raw_push)
+        if payload is None:
+            push_error = "مفيش بلوك JSON صالح في نص الـissue"
+        else:
+            push_lines, push_error = apply_push_json(platforms, payload)
+    if push_error:
+        try:
+            with open(PUSH_RESULT, "w", encoding="utf-8") as fh:
+                fh.write("لم أطبّق أي رقم، والملف زي ما هو.\nالسبب: %s\n\n"
+                         "الصيغة المطلوبة:\n%s\n" % (push_error, PUSH_EXAMPLE))
+        except Exception:  # noqa: BLE001
+            pass
+        print("PUSH_REJECTED: " + push_error)
+        return 2
+
     num_totals = {}
     for field in ("followers", "posts", "views", "likes", "comments"):
         vals = [platforms[k][field] for k in ORDER if platforms[k][field] is not None]
@@ -372,7 +461,15 @@ def main():
     print(json.dumps({"generated_at": out["generated_at"], "totals": totals,
                       "connected": {k: platforms[k]["connected"] for k in ORDER}},
                      ensure_ascii=False))
+    if push_lines:
+        try:
+            with open(PUSH_RESULT, "w", encoding="utf-8") as fh:
+                fh.write("تم تحديث data/metrics.json من البلوك:\n"
+                         + "\n".join(push_lines)
+                         + "\n\ngenerated_at: %s\n" % out["generated_at"])
+        except Exception:  # noqa: BLE001
+            pass
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
