@@ -38,18 +38,16 @@ BROWSER_PUSH = {
 }
 
 # Same numbers can arrive as an issue body (a JSON block). The workflow puts the
-# issue text in PUSH_JSON; these are the only keys it accepts.
+# issue text in PUSH_JSON; these are the only keys it accepts. Public counts only:
+# anything that needs a permission or a token stays out of the public issue path.
 PUSH_JSON_KEYS = {
     "instagram_followers": ("instagram", "followers"),
     "instagram_posts":     ("instagram", "posts"),
-    "facebook_followers":  ("facebook", "followers"),
-    "facebook_posts":      ("facebook", "posts"),
     "rumble_followers":    ("rumble", "followers"),
     "rumble_posts":        ("rumble", "posts"),
 }
 PUSH_RESULT = os.environ.get("PUSH_RESULT_FILE") or "/tmp/push_result.txt"
-PUSH_EXAMPLE = ('{"instagram_followers": 90, "instagram_posts": 41, '
-                '"facebook_followers": null, "facebook_posts": null, '
+PUSH_EXAMPLE = ('{"instagram_followers": 90, "instagram_posts": 42, '
                 '"rumble_followers": 1, "rumble_posts": null}')
 
 
@@ -130,21 +128,30 @@ def extract_push_json(text):
     return None
 
 
-def apply_push_json(platforms, payload):
-    """Apply an issue payload. Returns (lines written, error or None)."""
+def apply_push_json(platforms, payload, prev_plats):
+    """Apply an issue payload. Returns (lines written, error or None, changed)."""
     unknown = sorted(k for k in payload if k not in PUSH_JSON_KEYS)
     if unknown:
-        return [], "مفاتيح غير معروفة: " + ", ".join(unknown)
+        return [], "مفاتيح غير معروفة: " + ", ".join(unknown), False
     applied = {}
     for key, value in payload.items():
         if value is None:
             continue
-        if isinstance(value, bool) or not isinstance(value, int) or value < 0:
-            return [], "قيمة غير صالحة لـ %s: %r (لازم رقم صحيح موجب أو null)" % (key, value)
+        if (isinstance(value, bool) or not isinstance(value, int)
+                or value < 0 or value > 1000000000):
+            return [], "قيمة غير صالحة لـ %s" % key, False
         plat, field = PUSH_JSON_KEYS[key]
         applied.setdefault(plat, {})[field] = value
     if not applied:
-        return [], "مفيش أي رقم في البلوك (كله null أو فاضي)"
+        return [], "مفيش أي رقم في البلوك (كله null أو فاضي)", False
+    # A push always marks the platform as verified (fresh, connected); the
+    # counts decide whether that is worth a commit.
+    counts = {}
+    for plat, fields in applied.items():
+        old = prev_plats.get(plat) or {}
+        diff = {f: v for f, v in fields.items() if old.get(f) != v}
+        if diff:
+            counts[plat] = diff
     stamp = now_iso()
     lines = []
     for plat in ORDER:
@@ -160,9 +167,10 @@ def apply_push_json(platforms, payload):
         p["updated_at"] = stamp
         p["source"] = "browser push (issue)"
         p["note"] = "الرقم جاي من قراءة المتصفح عن طريق issue"
-        lines.append("%s: %s" % (plat, ", ".join(
-            "%s=%s" % (f, fields[f]) for f in sorted(fields))))
-    return lines, None
+        if plat in counts:
+            lines.append("%s: %s" % (plat, ", ".join(
+                "%s=%s" % (f, counts[plat][f]) for f in sorted(counts[plat]))))
+    return lines, None, bool(lines)
 
 
 def blank(handle):
@@ -416,19 +424,19 @@ def main():
                 p["note"] = "الرقم جاي من قراءة المتصفح في نفس التشغيلة"
         platforms[key] = p
 
-    push_lines, push_error = [], None
+    push_lines, push_error, push_changed = [], None, False
     raw_push = os.environ.get("PUSH_JSON", "").strip()
     if raw_push:
         payload = extract_push_json(raw_push)
         if payload is None:
             push_error = "مفيش بلوك JSON صالح في نص الـissue"
         else:
-            push_lines, push_error = apply_push_json(platforms, payload)
+            push_lines, push_error, push_changed = apply_push_json(
+                platforms, payload, prev_plats)
     if push_error:
         try:
             with open(PUSH_RESULT, "w", encoding="utf-8") as fh:
-                fh.write("لم أطبّق أي رقم، والملف زي ما هو.\nالسبب: %s\n\n"
-                         "الصيغة المطلوبة:\n%s\n" % (push_error, PUSH_EXAMPLE))
+                fh.write("REJECTED\n%s\n" % push_error)
         except Exception:  # noqa: BLE001
             pass
         print("PUSH_REJECTED: " + push_error)
@@ -464,9 +472,14 @@ def main():
     if push_lines:
         try:
             with open(PUSH_RESULT, "w", encoding="utf-8") as fh:
-                fh.write("تم تحديث data/metrics.json من البلوك:\n"
-                         + "\n".join(push_lines)
-                         + "\n\ngenerated_at: %s\n" % out["generated_at"])
+                fh.write("APPLIED\n" + "\n".join(push_lines)
+                         + "\ngenerated_at: %s\n" % out["generated_at"])
+        except Exception:  # noqa: BLE001
+            pass
+    elif raw_push:
+        try:
+            with open(PUSH_RESULT, "w", encoding="utf-8") as fh:
+                fh.write("NOCHANGE\n")
         except Exception:  # noqa: BLE001
             pass
 
