@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T05:05:47+02:00",
+  "generated_at": "2026-12-15T05:44:01+02:00",
   "accounts": {
     "youtube": "@agaeb.elbahr",
     "tiktok": "@agaeb.elbahr",
@@ -21,7 +21,7 @@
       "connected": true,
       "source": "youtube channel page",
       "note": "يوتيوب مابيديش إجمالي لايكات القناة ولا عدد التعليقات",
-      "updated_at": "2026-12-15T05:05:44+02:00",
+      "updated_at": "2026-12-15T05:43:57+02:00",
       "stale": false,
       "stale_since": null
     },
@@ -35,7 +35,7 @@
       "connected": true,
       "source": "tiktok profile page",
       "note": null,
-      "updated_at": "2026-12-15T05:05:45+02:00",
+      "updated_at": "2026-12-15T05:43:59+02:00",
       "stale": false,
       "stale_since": null
     },
@@ -46,12 +46,12 @@
       "views": null,
       "likes": null,
       "comments": null,
-      "connected": true,
+      "connected": false,
       "source": "browser push (issue)",
-      "note": "الرقم جاي من قراءة المتصفح عن طريق issue",
+      "note": "تعذر القراءة (إنستجرام بيرفض السيرفرات (لوجين/429) — محتاج قراءة من متصفح) — الرقم آخر قيمة معروفة",
       "updated_at": "2026-12-15T05:05:47+02:00",
-      "stale": false,
-      "stale_since": null
+      "stale": true,
+      "stale_since": "2026-12-15T05:05:47+02:00"
     },
     "pinterest": {
       "handle": "agaebelbahr",
@@ -63,7 +63,7 @@
       "connected": true,
       "source": "pinterest profile page",
       "note": "عدد البوردات: 1",
-      "updated_at": "2026-12-15T05:05:46+02:00",
+      "updated_at": "2026-12-15T05:44:00+02:00",
       "stale": false,
       "stale_since": null
     },
@@ -91,7 +91,7 @@
       "connected": true,
       "source": "patreon campaign api",
       "note": "أعضاء مدفوعين: 0",
-      "updated_at": "2026-12-15T05:05:46+02:00",
+      "updated_at": "2026-12-15T05:44:00+02:00",
       "stale": false,
       "stale_since": null
     },
@@ -105,7 +105,7 @@
       "connected": true,
       "source": "t.me public page",
       "note": null,
-      "updated_at": "2026-12-15T05:05:47+02:00",
+      "updated_at": "2026-12-15T05:44:01+02:00",
       "stale": false,
       "stale_since": null
     },
@@ -178,7 +178,7 @@
     },
     {
       "date": "2026-12-15",
-      "at": "2026-12-15T05:05:47+02:00",
+      "at": "2026-12-15T05:44:01+02:00",
       "totals": {
         "followers": 194,
         "posts": 187,
