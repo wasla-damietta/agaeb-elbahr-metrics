@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T23:15:49+02:00",
+  "generated_at": "2026-12-16T01:23:02+02:00",
   "accounts": {
     "youtube": "@agaeb.elbahr",
     "tiktok": "@agaeb.elbahr",
@@ -13,7 +13,7 @@
   "platforms": {
     "youtube": {
       "handle": "@agaeb.elbahr",
-      "followers": 47,
+      "followers": 48,
       "posts": 59,
       "views": 35011,
       "likes": null,
@@ -21,7 +21,7 @@
       "connected": true,
       "source": "youtube channel page",
       "note": "يوتيوب مابيديش إجمالي لايكات القناة ولا عدد التعليقات",
-      "updated_at": "2026-12-15T23:15:47+02:00",
+      "updated_at": "2026-12-16T01:23:00+02:00",
       "stale": false,
       "stale_since": null
     },
@@ -35,7 +35,7 @@
       "connected": true,
       "source": "tiktok profile page",
       "note": null,
-      "updated_at": "2026-12-15T23:15:47+02:00",
+      "updated_at": "2026-12-16T01:23:01+02:00",
       "stale": false,
       "stale_since": null
     },
@@ -60,12 +60,12 @@
       "views": null,
       "likes": null,
       "comments": null,
-      "connected": true,
+      "connected": false,
       "source": "pinterest profile page",
-      "note": "عدد البوردات: 1",
+      "note": "تعذر القراءة (pinterest profile not found in page data) — الرقم آخر قيمة معروفة",
       "updated_at": "2026-12-15T23:15:48+02:00",
-      "stale": false,
-      "stale_since": null
+      "stale": true,
+      "stale_since": "2026-12-15T23:15:48+02:00"
     },
     "rumble": {
       "handle": "agaebalbahr",
@@ -91,7 +91,7 @@
       "connected": true,
       "source": "patreon campaign api",
       "note": "أعضاء مدفوعين: 0",
-      "updated_at": "2026-12-15T23:15:48+02:00",
+      "updated_at": "2026-12-16T01:23:02+02:00",
       "stale": false,
       "stale_since": null
     },
@@ -105,7 +105,7 @@
       "connected": true,
       "source": "t.me public page",
       "note": null,
-      "updated_at": "2026-12-15T23:15:49+02:00",
+      "updated_at": "2026-12-16T01:23:02+02:00",
       "stale": false,
       "stale_since": null
     },
@@ -125,7 +125,7 @@
     }
   },
   "totals": {
-    "followers": 210,
+    "followers": 211,
     "posts": 200,
     "views": 35011,
     "likes": 120,
@@ -188,6 +188,27 @@
       },
       "followers": {
         "youtube": 47,
+        "tiktok": 33,
+        "instagram": 127,
+        "pinterest": 0,
+        "rumble": 1,
+        "patreon": 0,
+        "telegram": 2,
+        "facebook": null
+      }
+    },
+    {
+      "date": "2026-12-16",
+      "at": "2026-12-16T01:23:02+02:00",
+      "totals": {
+        "followers": 211,
+        "posts": 200,
+        "views": 35011,
+        "likes": 120,
+        "comments": null
+      },
+      "followers": {
+        "youtube": 48,
         "tiktok": 33,
         "instagram": 127,
         "pinterest": 0,
