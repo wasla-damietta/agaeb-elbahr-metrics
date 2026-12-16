@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T13:49:35+02:00",
+  "generated_at": "2026-12-16T14:56:24+02:00",
   "accounts": {
     "youtube": "@agaeb.elbahr",
     "tiktok": "@agaeb.elbahr",
@@ -21,7 +21,7 @@
       "connected": true,
       "source": "youtube channel page",
       "note": "يوتيوب مابيديش إجمالي لايكات القناة ولا عدد التعليقات",
-      "updated_at": "2026-12-16T13:49:32+02:00",
+      "updated_at": "2026-12-16T14:56:21+02:00",
       "stale": false,
       "stale_since": null
     },
@@ -32,12 +32,12 @@
       "views": null,
       "likes": 120,
       "comments": null,
-      "connected": false,
+      "connected": true,
       "source": "tiktok profile page",
-      "note": "تعذر القراءة (tiktok page had no followerCount) — الرقم آخر قيمة معروفة",
-      "updated_at": "2026-12-16T13:06:22+02:00",
-      "stale": true,
-      "stale_since": "2026-12-16T13:06:22+02:00"
+      "note": null,
+      "updated_at": "2026-12-16T14:56:21+02:00",
+      "stale": false,
+      "stale_since": null
     },
     "instagram": {
       "handle": "agaeb.elbahr",
@@ -63,7 +63,7 @@
       "connected": true,
       "source": "pinterest profile page",
       "note": "عدد البوردات: 1",
-      "updated_at": "2026-12-16T13:49:34+02:00",
+      "updated_at": "2026-12-16T14:56:23+02:00",
       "stale": false,
       "stale_since": null
     },
@@ -91,7 +91,7 @@
       "connected": true,
       "source": "patreon campaign api",
       "note": "أعضاء مدفوعين: 0",
-      "updated_at": "2026-12-16T13:49:34+02:00",
+      "updated_at": "2026-12-16T14:56:23+02:00",
       "stale": false,
       "stale_since": null
     },
@@ -105,7 +105,7 @@
       "connected": true,
       "source": "t.me public page",
       "note": null,
-      "updated_at": "2026-12-16T13:49:35+02:00",
+      "updated_at": "2026-12-16T14:56:24+02:00",
       "stale": false,
       "stale_since": null
     },
@@ -199,7 +199,7 @@
     },
     {
       "date": "2026-12-16",
-      "at": "2026-12-16T13:49:35+02:00",
+      "at": "2026-12-16T14:56:24+02:00",
       "totals": {
         "followers": 217,
         "posts": 204,
