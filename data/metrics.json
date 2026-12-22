@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T17:52:03+02:00",
+  "generated_at": "2026-12-22T18:08:09+02:00",
   "accounts": {
     "youtube": "@agaeb.elbahr",
     "tiktok": "@agaeb.elbahr",
@@ -15,13 +15,13 @@
       "handle": "@agaeb.elbahr",
       "followers": 58,
       "posts": 85,
-      "views": 46754,
+      "views": 51926,
       "likes": null,
       "comments": null,
       "connected": true,
       "source": "youtube channel page",
       "note": "يوتيوب مابيديش إجمالي لايكات القناة ولا عدد التعليقات",
-      "updated_at": "2026-12-22T17:52:01+02:00",
+      "updated_at": "2026-12-22T18:08:05+02:00",
       "stale": false,
       "stale_since": null
     },
@@ -35,23 +35,23 @@
       "connected": true,
       "source": "tiktok profile page",
       "note": null,
-      "updated_at": "2026-12-22T17:52:02+02:00",
+      "updated_at": "2026-12-22T18:08:06+02:00",
       "stale": false,
       "stale_since": null
     },
     "instagram": {
       "handle": "agaeb.elbahr",
-      "followers": 195,
+      "followers": 196,
       "posts": 66,
       "views": null,
       "likes": null,
       "comments": null,
-      "connected": false,
+      "connected": true,
       "source": "browser push (issue)",
-      "note": "تعذر القراءة (إنستجرام بيرفض السيرفرات (لوجين/429) — محتاج قراءة من متصفح) — الرقم آخر قيمة معروفة",
-      "updated_at": "2026-12-22T17:08:16+02:00",
-      "stale": true,
-      "stale_since": "2026-12-22T17:08:16+02:00"
+      "note": "الرقم جاي من قراءة المتصفح عن طريق issue",
+      "updated_at": "2026-12-22T18:08:09+02:00",
+      "stale": false,
+      "stale_since": null
     },
     "pinterest": {
       "handle": "agaebelbahr",
@@ -63,7 +63,7 @@
       "connected": true,
       "source": "pinterest profile page",
       "note": "عدد البوردات: 1",
-      "updated_at": "2026-12-22T17:52:03+02:00",
+      "updated_at": "2026-12-22T18:08:08+02:00",
       "stale": false,
       "stale_since": null
     },
@@ -91,7 +91,7 @@
       "connected": true,
       "source": "patreon campaign api",
       "note": "أعضاء مدفوعين: 0",
-      "updated_at": "2026-12-22T17:52:03+02:00",
+      "updated_at": "2026-12-22T18:08:08+02:00",
       "stale": false,
       "stale_since": null
     },
@@ -105,7 +105,7 @@
       "connected": true,
       "source": "t.me public page",
       "note": null,
-      "updated_at": "2026-12-22T17:52:03+02:00",
+      "updated_at": "2026-12-22T18:08:09+02:00",
       "stale": false,
       "stale_since": null
     },
@@ -125,9 +125,9 @@
     }
   },
   "totals": {
-    "followers": 290,
+    "followers": 291,
     "posts": 265,
-    "views": 46754,
+    "views": 51926,
     "likes": 142,
     "comments": null,
     "likes_source": "tiktok",
@@ -325,18 +325,18 @@
     },
     {
       "date": "2026-12-22",
-      "at": "2026-12-22T17:52:03+02:00",
+      "at": "2026-12-22T18:08:09+02:00",
       "totals": {
-        "followers": 290,
+        "followers": 291,
         "posts": 265,
-        "views": 46754,
+        "views": 51926,
         "likes": 142,
         "comments": null
       },
       "followers": {
         "youtube": 58,
         "tiktok": 34,
-        "instagram": 195,
+        "instagram": 196,
         "pinterest": 0,
         "rumble": 1,
         "patreon": 0,
