@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T12:50:53+02:00",
+  "generated_at": "2026-12-22T13:11:58+02:00",
   "accounts": {
     "youtube": "@agaeb.elbahr",
     "tiktok": "@agaeb.elbahr",
@@ -21,7 +21,7 @@
       "connected": true,
       "source": "youtube channel page",
       "note": "يوتيوب مابيديش إجمالي لايكات القناة ولا عدد التعليقات",
-      "updated_at": "2026-12-22T12:50:51+02:00",
+      "updated_at": "2026-12-22T13:11:57+02:00",
       "stale": false,
       "stale_since": null
     },
@@ -35,23 +35,23 @@
       "connected": true,
       "source": "tiktok profile page",
       "note": null,
-      "updated_at": "2026-12-22T12:50:51+02:00",
+      "updated_at": "2026-12-22T13:11:57+02:00",
       "stale": false,
       "stale_since": null
     },
     "instagram": {
       "handle": "agaeb.elbahr",
-      "followers": 188,
+      "followers": 189,
       "posts": 66,
       "views": null,
       "likes": null,
       "comments": null,
-      "connected": false,
+      "connected": true,
       "source": "browser push (issue)",
-      "note": "تعذر القراءة (إنستجرام بيرفض السيرفرات (لوجين/429) — محتاج قراءة من متصفح) — الرقم آخر قيمة معروفة",
-      "updated_at": "2026-12-22T12:08:12+02:00",
-      "stale": true,
-      "stale_since": "2026-12-22T12:08:12+02:00"
+      "note": "الرقم جاي من قراءة المتصفح عن طريق issue",
+      "updated_at": "2026-12-22T13:11:58+02:00",
+      "stale": false,
+      "stale_since": null
     },
     "pinterest": {
       "handle": "agaebelbahr",
@@ -63,7 +63,7 @@
       "connected": true,
       "source": "pinterest profile page",
       "note": "عدد البوردات: 1",
-      "updated_at": "2026-12-22T12:50:52+02:00",
+      "updated_at": "2026-12-22T13:11:58+02:00",
       "stale": false,
       "stale_since": null
     },
@@ -91,7 +91,7 @@
       "connected": true,
       "source": "patreon campaign api",
       "note": "أعضاء مدفوعين: 0",
-      "updated_at": "2026-12-22T12:50:53+02:00",
+      "updated_at": "2026-12-22T13:11:58+02:00",
       "stale": false,
       "stale_since": null
     },
@@ -105,7 +105,7 @@
       "connected": true,
       "source": "t.me public page",
       "note": null,
-      "updated_at": "2026-12-22T12:50:53+02:00",
+      "updated_at": "2026-12-22T13:11:58+02:00",
       "stale": false,
       "stale_since": null
     },
@@ -125,7 +125,7 @@
     }
   },
   "totals": {
-    "followers": 283,
+    "followers": 284,
     "posts": 262,
     "views": 46754,
     "likes": 142,
@@ -325,9 +325,9 @@
     },
     {
       "date": "2026-12-22",
-      "at": "2026-12-22T12:50:53+02:00",
+      "at": "2026-12-22T13:11:58+02:00",
       "totals": {
-        "followers": 283,
+        "followers": 284,
         "posts": 262,
         "views": 46754,
         "likes": 142,
@@ -336,7 +336,7 @@
       "followers": {
         "youtube": 58,
         "tiktok": 34,
-        "instagram": 188,
+        "instagram": 189,
         "pinterest": 0,
         "rumble": 1,
         "patreon": 0,
