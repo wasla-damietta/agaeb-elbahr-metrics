@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T16:01:59+02:00",
+  "generated_at": "2026-12-24T17:51:42+02:00",
   "accounts": {
     "youtube": "@agaeb.elbahr",
     "tiktok": "@agaeb.elbahr",
@@ -15,13 +15,13 @@
       "handle": "@agaeb.elbahr",
       "followers": 60,
       "posts": 92,
-      "views": 61359,
+      "views": 62125,
       "likes": null,
       "comments": null,
       "connected": true,
       "source": "youtube channel page",
       "note": "يوتيوب مابيديش إجمالي لايكات القناة ولا عدد التعليقات",
-      "updated_at": "2026-12-24T16:01:57+02:00",
+      "updated_at": "2026-12-24T17:51:39+02:00",
       "stale": false,
       "stale_since": null
     },
@@ -35,7 +35,7 @@
       "connected": true,
       "source": "tiktok profile page",
       "note": null,
-      "updated_at": "2026-12-24T16:01:57+02:00",
+      "updated_at": "2026-12-24T17:51:39+02:00",
       "stale": false,
       "stale_since": null
     },
@@ -63,7 +63,7 @@
       "connected": true,
       "source": "pinterest profile page",
       "note": "عدد البوردات: 1",
-      "updated_at": "2026-12-24T16:01:58+02:00",
+      "updated_at": "2026-12-24T17:51:41+02:00",
       "stale": false,
       "stale_since": null
     },
@@ -91,7 +91,7 @@
       "connected": true,
       "source": "patreon campaign api",
       "note": "أعضاء مدفوعين: 0",
-      "updated_at": "2026-12-24T16:01:58+02:00",
+      "updated_at": "2026-12-24T17:51:42+02:00",
       "stale": false,
       "stale_since": null
     },
@@ -105,7 +105,7 @@
       "connected": true,
       "source": "t.me public page",
       "note": null,
-      "updated_at": "2026-12-24T16:01:59+02:00",
+      "updated_at": "2026-12-24T17:51:42+02:00",
       "stale": false,
       "stale_since": null
     },
@@ -127,7 +127,7 @@
   "totals": {
     "followers": 326,
     "posts": 275,
-    "views": 61359,
+    "views": 62125,
     "likes": 143,
     "comments": null,
     "likes_source": "tiktok",
@@ -367,11 +367,11 @@
     },
     {
       "date": "2026-12-24",
-      "at": "2026-12-24T16:01:59+02:00",
+      "at": "2026-12-24T17:51:42+02:00",
       "totals": {
         "followers": 326,
         "posts": 275,
-        "views": 61359,
+        "views": 62125,
         "likes": 143,
         "comments": null
       },
