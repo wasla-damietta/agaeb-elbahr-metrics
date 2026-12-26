@@ -41,3 +41,7 @@ https://raw.githubusercontent.com/wasla-damietta/agaeb-elbahr-metrics/main/data/
 | إنستجرام | مش بيتقري من Actions | إنستجرام بيحوّل أي طلب من سيرفر لصفحة تسجيل الدخول ويرفض الـAPI بـ429، فالسيرفر مش بيشوفه. الرقم بيفضل آخر قراءة موثوقة من المتصفح وبيتعلّم `connected: false`. |
 | تليجرام | صفحة t.me العامة | المشتركين بس. |
 | فيسبوك | محتاج توكن Graph API | بيتساب آخر رقم معروف. |
+
+---
+
+Mohamed ELSHARKAWY 2026©
