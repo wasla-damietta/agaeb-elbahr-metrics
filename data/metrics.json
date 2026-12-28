@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T12:03:38+02:00",
+  "generated_at": "2026-12-28T13:52:22+02:00",
   "accounts": {
     "youtube": "@agaeb.elbahr",
     "tiktok": "@agaeb.elbahr",
@@ -21,21 +21,21 @@
       "connected": true,
       "source": "youtube channel page",
       "note": "يوتيوب مابيديش إجمالي لايكات القناة ولا عدد التعليقات",
-      "updated_at": "2026-12-28T12:03:36+02:00",
+      "updated_at": "2026-12-28T13:52:20+02:00",
       "stale": false,
       "stale_since": null
     },
     "tiktok": {
       "handle": "@agaeb.elbahr",
-      "followers": 35,
+      "followers": 36,
       "posts": 82,
       "views": null,
-      "likes": 157,
+      "likes": 158,
       "comments": null,
       "connected": true,
       "source": "tiktok profile page",
       "note": null,
-      "updated_at": "2026-12-28T12:03:36+02:00",
+      "updated_at": "2026-12-28T13:52:21+02:00",
       "stale": false,
       "stale_since": null
     },
@@ -63,7 +63,7 @@
       "connected": true,
       "source": "pinterest profile page",
       "note": "عدد البوردات: 1",
-      "updated_at": "2026-12-28T12:03:38+02:00",
+      "updated_at": "2026-12-28T13:52:21+02:00",
       "stale": false,
       "stale_since": null
     },
@@ -91,7 +91,7 @@
       "connected": true,
       "source": "patreon campaign api",
       "note": "أعضاء مدفوعين: 0",
-      "updated_at": "2026-12-28T12:03:38+02:00",
+      "updated_at": "2026-12-28T13:52:22+02:00",
       "stale": false,
       "stale_since": null
     },
@@ -105,7 +105,7 @@
       "connected": true,
       "source": "t.me public page",
       "note": null,
-      "updated_at": "2026-12-28T12:03:38+02:00",
+      "updated_at": "2026-12-28T13:52:22+02:00",
       "stale": false,
       "stale_since": null
     },
@@ -125,10 +125,10 @@
     }
   },
   "totals": {
-    "followers": 333,
+    "followers": 334,
     "posts": 300,
     "views": 72402,
-    "likes": 157,
+    "likes": 158,
     "comments": null,
     "likes_source": "tiktok",
     "note": "الإعجابات = إعجابات تيك توك بس؛ يوتيوب مابيديش إجمالي لايكات القناة"
@@ -451,17 +451,17 @@
     },
     {
       "date": "2026-12-28",
-      "at": "2026-12-28T12:03:38+02:00",
+      "at": "2026-12-28T13:52:22+02:00",
       "totals": {
-        "followers": 333,
+        "followers": 334,
         "posts": 300,
         "views": 72402,
-        "likes": 157,
+        "likes": 158,
         "comments": null
       },
       "followers": {
         "youtube": 66,
-        "tiktok": 35,
+        "tiktok": 36,
         "instagram": 229,
         "pinterest": 0,
         "rumble": 1,
