@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T20:54:48+02:00",
+  "generated_at": "2026-12-30T06:58:28+02:00",
   "accounts": {
     "youtube": "@agaeb.elbahr",
     "tiktok": "@agaeb.elbahr",
@@ -15,13 +15,13 @@
       "handle": "@agaeb.elbahr",
       "followers": 67,
       "posts": 106,
-      "views": 73559,
+      "views": 73737,
       "likes": null,
       "comments": null,
       "connected": true,
       "source": "youtube channel page",
       "note": "يوتيوب مابيديش إجمالي لايكات القناة ولا عدد التعليقات",
-      "updated_at": "2026-12-29T20:54:45+02:00",
+      "updated_at": "2026-12-30T06:58:25+02:00",
       "stale": false,
       "stale_since": null
     },
@@ -35,7 +35,7 @@
       "connected": true,
       "source": "tiktok profile page",
       "note": null,
-      "updated_at": "2026-12-29T20:54:45+02:00",
+      "updated_at": "2026-12-30T06:58:26+02:00",
       "stale": false,
       "stale_since": null
     },
@@ -63,7 +63,7 @@
       "connected": true,
       "source": "pinterest profile page",
       "note": "عدد البوردات: 1",
-      "updated_at": "2026-12-29T20:54:47+02:00",
+      "updated_at": "2026-12-30T06:58:27+02:00",
       "stale": false,
       "stale_since": null
     },
@@ -91,7 +91,7 @@
       "connected": true,
       "source": "patreon campaign api",
       "note": "أعضاء مدفوعين: 0",
-      "updated_at": "2026-12-29T20:54:48+02:00",
+      "updated_at": "2026-12-30T06:58:28+02:00",
       "stale": false,
       "stale_since": null
     },
@@ -105,7 +105,7 @@
       "connected": true,
       "source": "t.me public page",
       "note": null,
-      "updated_at": "2026-12-29T20:54:48+02:00",
+      "updated_at": "2026-12-30T06:58:28+02:00",
       "stale": false,
       "stale_since": null
     },
@@ -127,7 +127,7 @@
   "totals": {
     "followers": 337,
     "posts": 305,
-    "views": 73559,
+    "views": 73737,
     "likes": 158,
     "comments": null,
     "likes_source": "tiktok",
@@ -477,6 +477,27 @@
         "followers": 337,
         "posts": 305,
         "views": 73559,
+        "likes": 158,
+        "comments": null
+      },
+      "followers": {
+        "youtube": 67,
+        "tiktok": 38,
+        "instagram": 229,
+        "pinterest": 0,
+        "rumble": 1,
+        "patreon": 0,
+        "telegram": 2,
+        "facebook": null
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "at": "2026-12-30T06:58:28+02:00",
+      "totals": {
+        "followers": 337,
+        "posts": 305,
+        "views": 73737,
         "likes": 158,
         "comments": null
       },
